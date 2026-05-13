@@ -1,11 +1,14 @@
 const express = require('express');
+const config = require('./config');
+
 const app = express();
-const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
 
 app.get('/', (req, res) => {
-  res.send('Hello, World!');
+  res.json({ message: 'Hello, World!', app: config.appName });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+app.listen(config.port, () => {
+  console.log(`[${config.env}] Server running on port ${config.port}`);
 });
